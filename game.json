@@ -1,32 +1,37 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Color Collision",
-  "description": "Swap the colors of two central balls so every incoming ball hits its matching color in this fast free one-tap reflex game in your browser.",
-  "about": "Color Collision is a one-button reflex game about pure focus. Two balls, one red and one blue, sit in the middle of the screen. New balls fly in from the top and from the bottom, and each one must hit a central ball of the same color. A single click or tap swaps the colors of the pair, so you have to read every incoming ball and decide in a split second whether to switch.\n\nEvery correct match bursts into sparks and adds 10 points, and the score takes on the color of the last ball you matched. One wrong collision and everything explodes: game over. The balls keep getting faster as time passes, so a calm start quickly turns into a real test of timing.\n\nIt is perfect for short sessions on a phone or a computer and for anyone who loves simple rules with rising pressure.",
-  "howToPlay": "Press Play, then watch the balls coming from above and below. Click, tap anywhere or press Space to swap the colors of the two central balls so each incoming ball hits the one with the same color. Each match is worth 10 points, and a single mismatch ends the game. Your best score is saved in your browser.",
+  "description": "Swap the coral triangle and teal diamond orbs with one tap so every incoming ball meets its match in this fast free reflex game.",
+  "about": "Color Collision is a one-button reflex game about pure focus. Two orbs sit in the centre of the screen — a coral one carrying a triangle and a teal one carrying a diamond — while new balls fly in from the top and from the bottom. Each incoming ball must meet the centre orb with the same colour and shape, and a single tap, click or press of Space swaps the pair. Read every ball, decide in a split second, and never tap out of habit.\n\nColour is never the only clue: coral always means triangle, teal always means diamond, the rim patterns differ (dotted against a solid ring) and each match even plays its own pitch. That makes the game readable for colour-blind players too. Every match scores 10 points, every streak of 10 adds a +5 bonus, and swapping at the very last instant earns a +5 close-call bonus.\n\nPick your pressure: Classic gives you one life, Hearts gives you three, and Sprint is a 60-second score attack. The balls keep getting faster the longer you survive, so a calm start quickly becomes a real test of timing. Your best score for each mode is saved in your browser.",
+  "howToPlay": "Pick Classic (one life), Hearts (three lives) or Sprint (60 seconds), then press Start swapping. Balls fly in from above and below towards the two centre orbs. Tap, click anywhere on the field or press Space to swap the orbs so each ball meets its match: coral triangle with coral triangle, teal diamond with teal diamond. A match scores 10, a streak of 10 adds +5, and a last-instant swap adds a +5 close-call bonus. A wrong collision costs a life and clears the field; lose your last life and the round ends.",
   "controls": [
     {
-      "input": "Click / Tap anywhere",
-      "action": "Swap the colors of the central balls"
+      "input": "Click / Tap",
+      "action": "Swap the two centre orbs"
     },
     {
       "input": "Space / Enter / Arrow keys",
-      "action": "Swap the colors (and start or retry from the menus)"
+      "action": "Swap the two centre orbs"
     },
     {
-      "input": "P / Esc or the pause button",
-      "action": "Pause and resume the game"
+      "input": "Esc / P or the pause button",
+      "action": "Pause or resume"
     },
     {
       "input": "M or the speaker button",
-      "action": "Mute or unmute the sound"
+      "action": "Mute or unmute"
+    },
+    {
+      "input": "X button",
+      "action": "End the round and see your results"
     }
   ],
   "tips": [
-    "Balls from the top hit the upper central ball and balls from the bottom hit the lower one, so only check the ball that is about to land.",
-    "Decide early: swapping at the last moment is risky once the balls speed up.",
-    "Remember that a swap changes both central balls at once, so never tap just out of habit.",
-    "Keep your eyes on the center of the screen, where every collision happens."
+    "Balls from the top hit the upper orb and balls from the bottom hit the lower one, so only check the ball that is about to land.",
+    "Read the shape, not just the colour: triangle is always coral, diamond is always teal.",
+    "Decide early: a swap changes both orbs at once, so never tap just out of habit.",
+    "A last-instant swap earns a +5 close-call bonus, but one mistake costs a life — greed carefully.",
+    "In Hearts and Sprint, a wrong collision clears the field, so use the breathing room to reset."
   ],
   "faq": [
     {
@@ -34,16 +39,20 @@
       "answer": "Yes. It is completely free and runs in your browser with no download or sign-up."
     },
     {
-      "question": "Can I play on a phone or tablet?",
-      "answer": "Yes. A single tap anywhere on the screen swaps the colors, so it works well with touch."
+      "question": "Can I play if I am colour-blind?",
+      "answer": "Yes. Coral orbs always carry a triangle with a dotted rim and teal orbs a diamond with a solid ring, and each match plays a different pitch, so colour is never the only clue."
     },
     {
-      "question": "Does the game get harder?",
-      "answer": "Yes. The incoming balls gradually speed up the longer you survive, until they reach a top speed."
+      "question": "Does it work on phones and tablets?",
+      "answer": "Yes. A single tap anywhere on the field swaps the orbs, and the game fits portrait and landscape."
+    },
+    {
+      "question": "What are the three modes?",
+      "answer": "Classic is one life, Hearts gives you three lives at a gentler pace, and Sprint is a 60-second score attack with three lives."
     },
     {
       "question": "Is my best score saved?",
-      "answer": "Yes. Your best score is stored in your browser and shown in the top bar and on the game over screen."
+      "answer": "Yes, your best Classic, Hearts and Sprint scores are saved separately in your browser on this device."
     }
   ],
   "category": "Arcade",
@@ -52,7 +61,9 @@
     "one tap",
     "color matching",
     "arcade",
-    "focus"
+    "focus",
+    "colorblind friendly",
+    "endless"
   ],
   "author": "PewPlay",
   "playMode": "SinglePlayer",
@@ -62,5 +73,6 @@
     "screenshots/1.png",
     "screenshots/2.png",
     "screenshots/3.png"
-  ]
+  ],
+  "draft": false
 }

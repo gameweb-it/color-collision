@@ -1,5 +1,8 @@
 'use strict';
-/* Color Collision — PewPlay original. One tap swaps the two centre orbs so
+/* Color Collision — PewPlay original, deep-redone shell: warm paper field,
+   coral wash from the top, teal from the bottom, mode panel top-left, big
+   scoreboard top-centre, red fullscreen top-right (also in the menu).
+   One tap swaps the two centre orbs so
    incoming balls meet their match. Coral always carries a triangle, teal a
    diamond: colour, shape, rim pattern and pitch all agree, so the game never
    relies on colour alone. All graphics and sounds are drawn/generated here. */
@@ -30,19 +33,22 @@
   var rng = Math.random, lastTickSecond = -1;
 
   var canvas = $('game'), ctx = canvas.getContext('2d');
-  var W = 0, H = 0, DPR = 1;
+  var W = 0, H = 0, DPR = 1, topSafe = 110;
   function resize() {
     var r = $('field').getBoundingClientRect();
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = Math.max(200, r.width); H = Math.max(200, r.height);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    /* balls enter below the scoreboard, never hidden behind the HUD */
+    var sb = $('scoreboard').getBoundingClientRect();
+    topSafe = Math.max(64, sb.bottom - r.top + 12);
   }
   window.addEventListener('resize', resize);
 
   function geom() {
-    var R = Math.max(25, Math.min(64, Math.min(W, H) * 0.105));
-    return { cx: W / 2, cy: H / 2, R: R, r: R * 0.72, off: R * 1.14 };
+    var R = Math.max(24, Math.min(64, W * 0.105, H * 0.085));
+    return { cx: W / 2, cy: (topSafe + H) / 2 + 6, R: R, r: R * 0.72, off: R * 1.14 };
   }
   function travelTime() {
     var m = MODES[mode], t = Math.min(1, elapsed / m.ramp);
@@ -50,7 +56,7 @@
   }
   function ballY(b, g) {
     var target = b.side === 'top' ? g.cy - g.off - g.R - g.r + 6 : g.cy + g.off + g.R + g.r - 6;
-    var start = b.side === 'top' ? -g.r - 4 : H + g.r + 4;
+    var start = b.side === 'top' ? topSafe + g.r * 0.4 : H + g.r + 4;
     return start + (target - start) * b.p;
   }
 
@@ -106,8 +112,11 @@
     for (var i = 0; i < MODES[mode].lives; i++) hearts += i < lives ? '♥' : '♡';
     $('stat-lives').textContent = hearts;
     $('stat-lives').setAttribute('aria-label', lives + (lives === 1 ? ' life' : ' lives') + ' left');
-    $('lives-stat').style.display = MODES[mode].lives > 1 ? '' : 'none';
     $('stat-best').textContent = Math.max(best(mode), score);
+    $('hud-mode-name').textContent = MODES[mode].label;
+    $('hud-mode-sub').textContent = (mode === 'classic' ? 'One life'
+      : mode === 'hearts' ? 'Three lives' : '60 seconds · three lives') +
+      ' · best ' + Math.max(best(mode), score);
   }
   function updateRecord() {
     var parts = [];
@@ -149,6 +158,8 @@
     lastTickSecond = -1; state = 'playing';
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
+    $('btn-pause').classList.remove('hidden');
+    $('btn-end').classList.remove('hidden');
     hideOverlay(); resize(); syncModeButtons(); updateHud();
     hint('Tap, click or press Space to swap — match colour and shape: coral ▲, teal ◆.', false);
     announce(MODES[mode].label + ' started. Coral triangle is on top, teal diamond below.');
@@ -157,6 +168,8 @@
     state = 'menu'; balls = []; particles = []; floats = [];
     $('play').classList.add('hidden');
     $('start').classList.remove('hidden');
+    $('btn-pause').classList.add('hidden');
+    $('btn-end').classList.add('hidden');
     hideOverlay(); updateRecord(); syncModeButtons();
     $('btn-play').focus();
   }
@@ -323,7 +336,7 @@
     var grad = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.15, x, y, r * 1.05);
     grad.addColorStop(0, t.light); grad.addColorStop(0.45, t.fill); grad.addColorStop(1, t.dark);
     ctx.save();
-    ctx.shadowColor = 'rgba(20,14,60,0.35)'; ctx.shadowBlur = big ? 18 : 10; ctx.shadowOffsetY = 5;
+    ctx.shadowColor = 'rgba(80,40,20,0.35)'; ctx.shadowBlur = big ? 18 : 10; ctx.shadowOffsetY = 5;
     ctx.fillStyle = grad;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
@@ -344,17 +357,42 @@
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+    /* scattered paper confetti: triangles coral, diamonds teal, sun dots */
+    var conf = [[0.10,0.22,0],[0.88,0.18,1],[0.16,0.78,1],[0.84,0.82,0],
+                [0.28,0.12,1],[0.72,0.90,0],[0.06,0.52,2],[0.94,0.55,2],
+                [0.36,0.92,2],[0.64,0.10,2],[0.22,0.40,2],[0.78,0.38,2]];
+    conf.forEach(function (c, i) {
+      var x = c[0] * W, y = c[1] * H, r = 7 + (i % 3) * 3;
+      ctx.globalAlpha = dark ? 0.35 : 0.4;
+      if (c[2] === 2) { ctx.fillStyle = '#f2b632'; ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, Math.PI * 2); ctx.fill(); }
+      else glyph(c[2], x, y, r * 1.5, c[2] === 0 ? '#ff6b5e' : '#17b8a6');
+      ctx.globalAlpha = 1;
+    });
+    /* soft halo behind the centre pair */
+    var halo = ctx.createRadialGradient(g.cx, g.cy, 10, g.cx, g.cy, g.off * 2.6);
+    halo.addColorStop(0, dark ? 'rgba(255,243,226,0.14)' : 'rgba(255,255,255,0.65)');
+    halo.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(g.cx, g.cy, g.off * 2.6, 0, Math.PI * 2); ctx.fill();
     /* lanes */
-    ctx.strokeStyle = dark ? 'rgba(143,123,255,0.4)' : 'rgba(110,92,230,0.35)';
+    ctx.strokeStyle = dark ? 'rgba(244,239,228,0.35)' : 'rgba(33,50,58,0.30)';
     ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.setLineDash([2, 10]);
     ctx.beginPath();
-    ctx.moveTo(g.cx, 8); ctx.lineTo(g.cx, g.cy - g.off - g.R - 14);
+    ctx.moveTo(g.cx, topSafe - 6); ctx.lineTo(g.cx, g.cy - g.off - g.R - 14);
     ctx.moveTo(g.cx, H - 8); ctx.lineTo(g.cx, g.cy + g.off + g.R + 14);
     ctx.stroke(); ctx.setLineDash([]);
-    /* swap orbit hint */
-    ctx.strokeStyle = dark ? 'rgba(143,123,255,0.35)' : 'rgba(110,92,230,0.3)';
+    /* swap orbit with arrowheads */
+    ctx.strokeStyle = dark ? 'rgba(244,239,228,0.4)' : 'rgba(33,50,58,0.38)';
     ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.ellipse(g.cx, g.cy, g.off * 0.92, g.off, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = dark ? 'rgba(244,239,228,0.55)' : 'rgba(33,50,58,0.5)';
+    [[g.cx + g.off * 0.92, g.cy, 1], [g.cx - g.off * 0.92, g.cy, -1]].forEach(function (a) {
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1] + a[2] * 9);
+      ctx.lineTo(a[0] - 6, a[1] - a[2] * 5);
+      ctx.lineTo(a[0] + 6, a[1] - a[2] * 5);
+      ctx.closePath(); ctx.fill();
+    });
     /* target pulse when a ball is close */
     balls.forEach(function (b) {
       if (b.p > 0.72) {
@@ -373,9 +411,11 @@
       var y = ballY(b, g), dir = b.side === 'top' ? 1 : -1;
       if (!reduced) {
         for (var i = 1; i <= 3; i++) {
+          var ty2 = y - dir * i * g.r * 0.85;
+          if (b.side === 'top' && ty2 < topSafe + 6) continue;
           ctx.fillStyle = TYPES[b.type].fill;
           ctx.globalAlpha = 0.16 - i * 0.04;
-          ctx.beginPath(); ctx.arc(g.cx, y - dir * i * g.r * 0.85, g.r * (1 - i * 0.16), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(g.cx, ty2, g.r * (1 - i * 0.16), 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
       }
@@ -423,6 +463,7 @@
     var onButton = e.target && e.target.closest && e.target.closest('button');
     if (e.key === 'm' || e.key === 'M') { toggleMute(); return; }
     if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+      if (e.key === 'Escape' && fsElement()) return; /* Esc exits fullscreen, no pause */
       if (state === 'playing') pause();
       else if (state === 'paused') resume();
       return;
@@ -466,6 +507,33 @@
     b.querySelector('.wave').style.display = muted ? 'none' : '';
   }
   $('btn-sound').addEventListener('click', toggleMute);
+
+  /* fullscreen: red button inside the game, also in the menu.
+     Safari iPhone has no element fullscreen: button stays hidden.
+     If the request is refused (iframe without allowfullscreen) hide it. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    btnFs.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
   $('ov-primary').addEventListener('click', function () {
     if (state === 'paused') resume();
     else if (state === 'over') start(mode);

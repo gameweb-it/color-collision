@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#171136">
+  <meta name="theme-color" content="#fff3e2">
   <title>Color Collision</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -12,50 +12,72 @@
 <body>
   <main id="app">
     <section id="play" class="hidden" aria-label="Color Collision play area">
-      <header id="head">
-        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
-        <div class="stat"><span class="stat-label" id="stat-mid-label">Streak</span><span id="stat-mid" class="stat-value">×0</span></div>
-        <div class="stat" id="lives-stat"><span class="stat-label">Lives</span><span id="stat-lives" class="stat-value" aria-label="3 lives">♥♥♥</span></div>
-        <div class="stat best-stat"><span class="stat-label">Best</span><span id="stat-best" class="stat-value">0</span></div>
-        <div class="topbar">
-          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-          </button>
-          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <button id="btn-end" class="pp-iconbtn" type="button" aria-label="End round">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
-          </button>
-        </div>
-      </header>
       <div id="field">
         <canvas id="game" role="img" aria-label="Two orbs in the centre, a coral triangle orb and a teal diamond orb. Balls fly in from the top and bottom: tap, click or press Space to swap the centre orbs so each incoming ball meets its matching colour and shape."></canvas>
       </div>
+
+      <div id="hud-mode">
+        <div class="mode-name" id="hud-mode-name">Classic</div>
+        <div class="mode-sub" id="hud-mode-sub">One life · match ▲ with ▲, ◆ with ◆</div>
+      </div>
+
+      <div id="scoreboard" aria-live="off">
+        <div class="sb-side coral">
+          <div class="sb-name">▲ Score</div>
+          <div class="sb-score" id="stat-score">0</div>
+        </div>
+        <div class="sb-mid">
+          <span class="sb-mid-label" id="stat-mid-label">Streak</span>
+          <span class="sb-mid-value" id="stat-mid">×0</span>
+        </div>
+        <div class="sb-side teal">
+          <div class="sb-name" id="lives-stat">◆ Lives</div>
+          <div class="sb-lives" id="stat-lives" aria-label="3 lives">♥♥♥</div>
+          <div class="sb-best">Best <span id="stat-best">0</span></div>
+        </div>
+      </div>
+
       <p id="hint">Tap, click or press Space to swap — match colour <em>and</em> shape: coral ▲, teal ◆.</p>
       <p id="live" class="sr-only" aria-live="polite"></p>
     </section>
 
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-end" class="pp-iconbtn hidden" type="button" aria-label="End round">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
+      </button>
+    </div>
+
     <section id="start" class="pp-start" aria-labelledby="start-title">
       <div class="pp-start-inner">
         <header class="pp-start-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="17" r="9" fill="#ff6b5e"/><path d="M26 12.5l4.2 7h-8.4z" fill="#fff4ec"/><circle cx="26" cy="36" r="9" fill="#17b8a6"/><path d="M26 31.5l4 4.5-4 4.5-4-4.5z" fill="#eafffb"/><path d="M12 26a14 14 0 0 1 5-10M40 26a14 14 0 0 1-5 10" fill="none" stroke="#8f7bff" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#fff3e2"/><circle cx="26" cy="16" r="9.5" fill="#ff6b5e"/><path d="M26 11.2l4.4 7.4h-8.8z" fill="#fff7ee"/><circle cx="26" cy="37" r="9.5" fill="#17b8a6"/><path d="M26 32.2l4.2 4.8-4.2 4.8-4.2-4.8z" fill="#eafffb"/><path d="M11 26a15 15 0 0 1 5.5-11M41 26a15 15 0 0 1-5.5 11" fill="none" stroke="#21323a" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="8" r="2" fill="#f2b632"/><circle cx="45" cy="45" r="2" fill="#f2b632"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Color Collision</h1>
-            <p class="pp-start-lead">Balls fly at the two centre orbs from above and below. One tap swaps them — make every collision match.</p>
+            <p class="pp-start-lead">Balls fly at the two centre orbs from above and below. One tap anywhere swaps them — make every collision match, coral ▲ with coral ▲ and teal ◆ with teal ◆.</p>
           </div>
         </header>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#241a52"/><path d="M160 2v20M160 88V68" stroke="#8f7bff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="160" cy="16" r="11" fill="#ff6b5e"/><path d="M160 10.5l5 8.5h-10z" fill="#fff4ec"/><circle cx="160" cy="74" r="11" fill="#17b8a6"/><path d="M160 68.5l5 5.5-5 5.5-5-5.5z" fill="#eafffb"/><circle cx="160" cy="37" r="13" fill="#17b8a6"/><path d="M160 30.5l6 6.5-6 6.5-6-6.5z" fill="#eafffb"/><circle cx="160" cy="58" r="13" fill="#ff6b5e"/><path d="M160 51.5l6 10h-12z" fill="#fff4ec"/><path d="M118 47a42 16 0 0 1 84 0M202 47a42 16 0 0 1-84 0" fill="none" stroke="#8f7bff" stroke-width="3" stroke-linecap="round"/><path d="M202 40l1 8-8-2M118 54l-1-8 8 2" fill="none" stroke="#8f7bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="26" r="4" fill="#ffd166"/><circle cx="268" cy="64" r="4" fill="#ffd166"/><circle cx="282" cy="22" r="3" fill="#ff8fa3"/><circle cx="38" cy="66" r="3" fill="#4cc9c0"/></svg>
-            <h2 class="pp-mode-title">Swap, match, survive</h2>
-            <p class="pp-mode-text">Coral always carries a <strong>triangle ▲</strong>, teal a <strong>diamond ◆</strong> — shape, colour and pitch all agree, so you never rely on colour alone. Each match is 10 points, every streak of 10 adds +5, and a last-instant swap earns a +5 close-call bonus.</p>
-            <div class="pp-seg" role="group" aria-label="Mode">
-              <button type="button" data-mode="classic">Classic · 1 life</button>
-              <button type="button" data-mode="hearts">Hearts · 3 lives</button>
-              <button type="button" data-mode="sprint">Sprint · 60s</button>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 640 150" aria-hidden="true"><rect width="640" height="150" fill="#fff3e2"/><rect width="640" height="75" fill="#ffe3d6"/><rect y="75" width="640" height="75" fill="#d9f4ee"/><path d="M320 2v16M320 148V132" stroke="#21323a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".45"/><circle cx="320" cy="16" r="12" fill="#ff6b5e"/><path d="M320 10l5.5 9h-11z" fill="#fff7ee"/><circle cx="320" cy="134" r="12" fill="#17b8a6"/><path d="M320 128l5.5 6-5.5 6-5.5-6z" fill="#eafffb"/><circle cx="320" cy="55" r="17" fill="#17b8a6"/><path d="M320 46.5l8 8.5-8 8.5-8-8.5z" fill="#eafffb"/><circle cx="320" cy="97" r="17" fill="#ff6b5e"/><path d="M320 88.5l8 13h-16z" fill="#fff7ee"/><path d="M272 76a48 26 0 0 1 96 0M368 76a48 26 0 0 1-96 0" fill="none" stroke="#21323a" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M368 67l1 9-9-2M272 85l-1-9 9 2" fill="none" stroke="#21323a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><path d="M90 38l9 15H81z" fill="#ff6b5e" opacity=".7"/><path d="M550 92l10 11-10 11-10-11z" fill="#17b8a6" opacity=".7"/><path d="M180 104l8 9-8 9-8-9z" fill="#17b8a6" opacity=".55"/><path d="M462 30l8 13h-16z" fill="#ff6b5e" opacity=".55"/><circle cx="130" cy="112" r="6" fill="#f2b632"/><circle cx="512" cy="34" r="6" fill="#f2b632"/><circle cx="228" cy="26" r="4" fill="#17b8a6"/><circle cx="414" cy="124" r="4" fill="#ff6b5e"/><circle cx="52" cy="82" r="4" fill="#f2b632"/><circle cx="592" cy="66" r="4" fill="#f2b632"/></svg>
+            <div class="pp-mode-body">
+              <h2 class="pp-mode-title">Swap, match, survive</h2>
+              <p class="pp-mode-text">Coral always carries a <strong>triangle ▲</strong>, teal a <strong>diamond ◆</strong> — shape, colour, rim and pitch all agree, so you never rely on colour alone. Each match is 10 points, every streak of 10 adds +5, and a last-instant swap earns a +5 close-call bonus. The red button top-right is fullscreen.</p>
+              <div class="pp-seg" role="group" aria-label="Mode">
+                <button type="button" data-mode="classic">Classic · 1 life</button>
+                <button type="button" data-mode="hearts">Hearts · 3 lives</button>
+                <button type="button" data-mode="sprint">Sprint · 60s</button>
+              </div>
+              <button id="btn-play" class="pp-btn primary" type="button">Start swapping</button>
             </div>
-            <button id="btn-play" class="pp-btn primary" type="button">Start swapping</button>
           </article>
         </div>
         <p id="record" class="pp-start-foot"></p>
@@ -65,7 +87,7 @@
     <div id="overlay" class="pp-overlay hidden">
       <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
         <div class="pp-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="17" r="9" fill="#ff6b5e"/><path d="M26 12.5l4.2 7h-8.4z" fill="#fff4ec"/><circle cx="26" cy="36" r="9" fill="#17b8a6"/><path d="M26 31.5l4 4.5-4 4.5-4-4.5z" fill="#eafffb"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#fff3e2"/><circle cx="26" cy="16" r="9.5" fill="#ff6b5e"/><path d="M26 11.2l4.4 7.4h-8.8z" fill="#fff7ee"/><circle cx="26" cy="37" r="9.5" fill="#17b8a6"/><path d="M26 32.2l4.2 4.8-4.2 4.8-4.2-4.8z" fill="#eafffb"/></svg>
           <div id="ov-title" class="pp-eyebrow"></div>
           <h1 id="ov-name" class="pp-title">Color Collision</h1>
         </div>

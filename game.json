@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Color Collision",
   "description": "Swap the coral triangle and teal diamond orbs with one tap so every incoming ball meets its match in this fast free reflex game.",
-  "about": "Color Collision is a one-button reflex game about pure focus. Two orbs sit in the centre of the screen — a coral one carrying a triangle and a teal one carrying a diamond — while new balls fly in from the top and from the bottom. Each incoming ball must meet the centre orb with the same colour and shape, and a single tap, click or press of Space swaps the pair. Read every ball, decide in a split second, and never tap out of habit.\n\nColour is never the only clue: coral always means triangle, teal always means diamond, the rim patterns differ (dotted against a solid ring) and each match even plays its own pitch. That makes the game readable for colour-blind players too. Every match scores 10 points, every streak of 10 adds a +5 bonus, and swapping at the very last instant earns a +5 close-call bonus.\n\nPick your pressure: Classic gives you one life, Hearts gives you three, and Sprint is a 60-second score attack. The balls keep getting faster the longer you survive, so a calm start quickly becomes a real test of timing. Your best score for each mode is saved in your browser.",
-  "howToPlay": "Pick Classic (one life), Hearts (three lives) or Sprint (60 seconds), then press Start swapping. Balls fly in from above and below towards the two centre orbs. Tap, click anywhere on the field or press Space to swap the orbs so each ball meets its match: coral triangle with coral triangle, teal diamond with teal diamond. A match scores 10, a streak of 10 adds +5, and a last-instant swap adds a +5 close-call bonus. A wrong collision costs a life and clears the field; lose your last life and the round ends.",
+  "about": "Color Collision is a one-button reflex game about pure focus. Two orbs sit in the centre of the screen — a coral one carrying a triangle and a teal one carrying a diamond — while new balls fly in from the top and from the bottom. Each incoming ball must meet the centre orb with the same colour and shape, and a single tap, click or press of Space swaps the pair. Read every ball, decide in a split second, and never tap out of habit.\n\nColour is never the only clue: coral always means triangle, teal always means diamond, the rim patterns differ (dotted against a solid ring) and each match even plays its own pitch. That makes the game readable for colour-blind players too. Every match scores 10 points, every streak of 10 adds a +5 bonus, and swapping at the very last instant earns a +5 close-call bonus.\n\nPick your pressure: Classic gives you one life, Hearts gives you three, and Sprint is a 60-second score attack. The balls keep getting faster the longer you survive, so a calm start quickly becomes a real test of timing. Your best score for each mode is saved in your browser. The score sits big at the top with your streak and lives beside it, the mode is named top-left, and the red button top-right switches to fullscreen — on a phone a single tap anywhere on the paper field swaps the orbs, no extra buttons in the way.",
+  "howToPlay": "Pick Classic (one life), Hearts (three lives) or Sprint (60 seconds), then press Start swapping. Balls fly in from above and below towards the two centre orbs. Tap, click anywhere on the field or press Space to swap the orbs so each ball meets its match: coral triangle with coral triangle, teal diamond with teal diamond. A match scores 10, a streak of 10 adds +5, and a last-instant swap adds a +5 close-call bonus. A wrong collision costs a life and clears the field; lose your last life and the round ends. The red button top-right is fullscreen; Esc leaves fullscreen without pausing.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -24,6 +24,10 @@
     {
       "input": "X button",
       "action": "End the round and see your results"
+    },
+    {
+      "input": "Red fullscreen button (top-right)",
+      "action": "Enter or leave fullscreen; Esc leaves fullscreen without pausing"
     }
   ],
   "tips": [
@@ -44,7 +48,7 @@
     },
     {
       "question": "Does it work on phones and tablets?",
-      "answer": "Yes. A single tap anywhere on the field swaps the orbs, and the game fits portrait and landscape."
+      "answer": "Yes. A single tap anywhere on the field swaps the orbs, the game fits portrait and landscape, and the red button top-right gives you fullscreen where the browser supports it."
     },
     {
       "question": "What are the three modes?",

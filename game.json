@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Color Collision",
-  "description": "Swap the coral triangle and teal diamond orbs with one tap so every incoming ball meets its match in this fast free reflex game.",
-  "about": "Color Collision is a one-button reflex game about pure focus. Two orbs sit in the centre of the screen — a coral one carrying a triangle and a teal one carrying a diamond — while new balls fly in from the top and from the bottom. Each incoming ball must meet the centre orb with the same colour and shape, and a single tap, click or press of Space swaps the pair. Read every ball, decide in a split second, and never tap out of habit.\n\nColour is never the only clue: coral always means triangle, teal always means diamond, the rim patterns differ (dotted against a solid ring) and each match even plays its own pitch. That makes the game readable for colour-blind players too. Every match scores 10 points, every streak of 10 adds a +5 bonus, and swapping at the very last instant earns a +5 close-call bonus.\n\nPick your pressure: Classic gives you one life, Hearts gives you three, and Sprint is a 60-second score attack. The balls keep getting faster the longer you survive, so a calm start quickly becomes a real test of timing. Your best score for each mode is saved in your browser. The score sits big at the top with your streak and lives beside it, the mode is named top-left, and the red button top-right switches to fullscreen — on a phone a single tap anywhere on the paper field swaps the orbs, no extra buttons in the way.",
-  "howToPlay": "Pick Classic (one life), Hearts (three lives) or Sprint (60 seconds), then press Start swapping. Balls fly in from above and below towards the two centre orbs. Tap, click anywhere on the field or press Space to swap the orbs so each ball meets its match: coral triangle with coral triangle, teal diamond with teal diamond. A match scores 10, a streak of 10 adds +5, and a last-instant swap adds a +5 close-call bonus. A wrong collision costs a life and clears the field; lose your last life and the round ends. The red button top-right is fullscreen; Esc leaves fullscreen without pausing.",
+  "seoTitle": "Color Collision: Free One Tap Reflex Game Online",
+  "description": "Color Collision is a free online reflex game: tap to swap two orbs so each incoming ball meets its matching colour and shape.",
+  "about": "Color Collision is a one-button reflex game about pure focus. Two orbs sit in the centre of the screen — a coral one carrying a triangle and a teal one carrying a diamond — while new balls fly in from the top and from the bottom. Each incoming ball must meet the centre orb with the same colour and shape, and a single tap, click or press of Space swaps the pair. Read every ball, decide in a split second, and never tap out of habit.\n\nColour is never the only clue: coral always means triangle, teal always means diamond, the rim patterns differ (dotted against a solid ring) and each match even plays its own pitch. That makes the game readable for colour-blind players too. Every match scores 10 points, every streak of 10 adds a +5 bonus, and swapping at the very last instant earns a +5 close-call bonus.\n\nPick your pressure: Classic gives you one life, Hearts gives you three, and Sprint is a 60-second score attack. The balls keep getting faster the longer you survive, so a calm start quickly becomes a real test of timing. Your best score for each mode is saved in your browser. On a phone a single tap anywhere on the paper field swaps the orbs, with no extra buttons in the way.",
+  "howToPlay": "In Color Collision, you swap two centre orbs so that every incoming ball hits its matching colour and shape. Balls fly in from above and below. Tap, click or press Space to swap the orbs: coral triangle must meet coral triangle, and teal diamond must meet teal diamond. The balls get faster the longer you last.\n\nEach match scores 10 points, every streak of 10 adds a bonus of 5, and a last-instant swap earns another 5. A wrong collision costs a life and clears the field, and the round ends when your last life is gone. Classic gives you one life, Hearts gives you three, and Sprint is a 60-second score attack. Your best score for each mode is saved.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -39,6 +40,14 @@
   ],
   "faq": [
     {
+      "question": "How do you play Color Collision?",
+      "answer": "Watch the next ball, check whether the orb it is heading for matches, and swap only if it does not. One button is all you need: a tap, a click or the Space key."
+    },
+    {
+      "question": "How do you get a high score in Color Collision?",
+      "answer": "Keep your streak going, since every 10 matches in a row adds a bonus. Read the shape as well as the colour, decide early, and only risk a last-instant swap when you are sure of the timing."
+    },
+    {
       "question": "Is Color Collision free to play?",
       "answer": "Yes. It is completely free and runs in your browser with no download or sign-up."
     },
@@ -48,7 +57,7 @@
     },
     {
       "question": "Does it work on phones and tablets?",
-      "answer": "Yes. A single tap anywhere on the field swaps the orbs, the game fits portrait and landscape, and the red button top-right gives you fullscreen where the browser supports it."
+      "answer": "Yes. A single tap anywhere on the field swaps the orbs, and the game fits portrait and landscape."
     },
     {
       "question": "What are the three modes?",
